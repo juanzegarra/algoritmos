@@ -432,8 +432,6 @@ def singular(A, out_dir, labels=None, target_variance=0.70):
     # Inspect singular values around the threshold
     sorted_svs = np.sort(svs)[::-1]
 
-    print("Singular values around cutoff:")
-    print(sorted_svs[manual_rank - 3:manual_rank + 3])
 
     optimal_k = optht(beta, svs)
     print(f"Optimal k value solution {optimal_k}")
@@ -443,13 +441,14 @@ def singular(A, out_dir, labels=None, target_variance=0.70):
     A_k = svd_optimal.fit_transform(A)
 
     s = svd_optimal.singular_values_
+
+    n_top = min(3, A_k.shape[1])
     sum_s2_total = np.sum(svs ** 2)
     sum_s2_top = np.sum(s[:n_top] ** 2)
 
     alpha = np.sqrt(
         (target_variance * sum_s2_total) / sum_s2_top
     )
-    n_top = min(3, A_k.shape[1])
     explained_variance = np.sort(svd_optimal.explained_variance_ratio_)
     cumulative_variance = np.cumsum(ev) / ev.sum()
 
